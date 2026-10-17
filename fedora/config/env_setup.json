@@ -8,7 +8,8 @@
       "scripts/install-aws-cli-v2.sh",
       "scripts/install-golangci-lint.sh",
       "scripts/install-gh.sh",
-      "scripts/install-terraform.sh"
+      "scripts/install-terraform.sh",
+      "scripts/install-postman.sh"
     ]
   },
   "personal": {
