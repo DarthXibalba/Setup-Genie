@@ -1,6 +1,7 @@
 {
   "devtools": {
     "REQUIRED": [
+      "scripts/install-tools-terminal.sh",
       "scripts/setup-bash-profile.sh",
       "scripts/install-vim.sh",
       "scripts/install-tools-build-essential.sh",
@@ -17,6 +18,13 @@
       "scripts/install-proton-vpn.sh",
       "scripts/install-postman.sh"
     ]
+  },
+  "terminal": {
+    "REQUIRED": [
+      "scripts/install-tools-terminal.sh",
+      "scripts/setup-bash-profile.sh"
+    ],
+    "OPTIONAL": []
   },
   "containers": {
     "REQUIRED": [

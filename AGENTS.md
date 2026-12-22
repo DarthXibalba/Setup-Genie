@@ -16,6 +16,7 @@ automated test suite or CI pipeline.
 | --- | --- |
 | `fedora/` | Bash installers, DNF helpers, and Fedora setup configuration |
 | `ubuntu/` | Bash installers, APT/Snap helpers, and Ubuntu/WSL setup configuration |
+| `common/terminal/` | Shared Bash prompt, aliases, and startup loader for Ubuntu and Fedora |
 | `windows/` | PowerShell scripts and Winget package configuration |
 | `ansible/` | Ansible migration scaffold for Ubuntu/WSL; see `ansible/README.md` |
 | `bootstrap/bootstrap.sh` | Prepare a Debian/Ubuntu Ansible control node using pipx |
@@ -28,10 +29,10 @@ Run commands from the repository root unless noted otherwise. These commands
 install software or change machine configuration; they are not validation steps.
 
 ```bash
-# Fedora: devtools, personal
+# Fedora: devtools, terminal, personal
 bash fedora/setup.sh devtools
 
-# Ubuntu: devtools, containers, media, ubuntu, wsl, personal
+# Ubuntu: devtools, terminal, containers, media, ubuntu, wsl, personal
 bash ubuntu/setup.sh devtools
 
 # Run a single installer on its target distribution
@@ -107,6 +108,10 @@ package names or package-manager commands into Fedora installers.
   desktop development tools such as Postman belong in `devtools.OPTIONAL`.
 - Keep Fedora, Ubuntu, and Windows changes scoped to the requested platforms.
   Share conventions without coupling platform-specific helpers.
+- When a Setup-Genie change introduces, removes, or modifies a terminal
+  utility, alias, or documented terminal behavior, update
+  [the terminal reference](docs/terminal-reference.md). Ubuntu and Fedora
+  install that file as the local reference printed by `terminalhelp`.
 - Git profile setup and repository cloning live in each Linux platform's
   `scripts/init-git.sh` and `scripts/clone-git-repos.sh`. They read that platform's
   `config/gitconfig.json` and create profile-specific SSH keys and host aliases.
