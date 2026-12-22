@@ -1,6 +1,7 @@
 {
   "devtools": {
     "REQUIRED": [
+      "scripts/install-tools-terminal.sh",
       "scripts/setup-bash-profile.sh"
     ],
     "OPTIONAL": [
@@ -11,6 +12,13 @@
       "scripts/install-terraform.sh",
       "scripts/install-postman.sh"
     ]
+  },
+  "terminal": {
+    "REQUIRED": [
+      "scripts/install-tools-terminal.sh",
+      "scripts/setup-bash-profile.sh"
+    ],
+    "OPTIONAL": []
   },
   "personal": {
     "REQUIRED": [

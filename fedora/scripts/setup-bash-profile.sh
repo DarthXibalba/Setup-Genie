@@ -12,49 +12,49 @@ fi
 # shellcheck source=/dev/null
 source "$logging_file"
 
+# =========================
+# Deploy shared configuration
+# =========================
+
+if (( EUID == 0 )) || [[ ! -d ${HOME:-} || ! -O $HOME ]]; then
+    log_error "Run Bash profile setup as the intended user with their own home directory."
+    exit 1
+fi
+
+repo_dir="$script_dir/../.."
+terminal_dir="$HOME/.config/setup-genie/terminal"
+install -d -- "$terminal_dir"
+install -C -m 0644 -t "$terminal_dir" -- "$repo_dir"/common/terminal/{bashrc,prompt,aliases}.sh
+install -C -m 0644 -T -- "$repo_dir/docs/terminal-reference.md" "$terminal_dir/terminal-help.txt"
+
+if [[ ! -e "$HOME/.bashrc" && ! -L "$HOME/.bashrc" ]]; then
+    cp -- /etc/skel/.bashrc "$HOME/.bashrc"
+fi
+if [[ ! -e "$HOME/.bash_profile" && ! -L "$HOME/.bash_profile" &&
+      ! -e "$HOME/.bash_login" && ! -e "$HOME/.profile" ]]; then
+    cp -- /etc/skel/.bash_profile "$HOME/.bash_profile"
+fi
+
+source_line='[[ ! -r "$HOME/.config/setup-genie/terminal/bashrc.sh" ]] || . "$HOME/.config/setup-genie/terminal/bashrc.sh"'
+
+# =========================
+# Fedora sources ~/.bashrc.d from its Bash startup file
+# =========================
+
 bashrcd_dir="$HOME/.bashrc.d"
 bashrcd_file="$bashrcd_dir/setup-genie-aliases.sh"
+install -d -- "$bashrcd_dir"
+loader_tmp="$(mktemp "$bashrcd_dir/.setup-genie.XXXXXX")"
+trap 'rm -f -- "$loader_tmp"' EXIT
+printf '# Setup-Genie terminal configuration\n%s\n' "$source_line" > "$loader_tmp"
+chmod 0644 "$loader_tmp"
 
-read -r -d '' alias_content <<'EOF' || true
-# Setup-Genie managed aliases
-alias gitadd='git add'
-alias gitapply='git apply'
-alias gitapplycheck='git apply --check'
-alias gitbranch='git branch'
-alias gitcheckout='git checkout'
-alias gitcleanupdate='git_clean_update'
-alias gitcommit='git commit -m'
-alias gitdiff='git diff'
-alias gitfetch='git fetch'
-alias gitfetchoriginprune='git fetch origin -p'
-alias gitlog='git log'
-alias gitpull='git pull'
-alias gitpush='git push'
-alias gitstatus='git status'
-git_clean_update() {
-    git checkout main && git fetch origin --prune && git pull || return
-    local branch
-    while IFS= read -r branch; do
-        [[ "$branch" == main ]] && continue
-        git branch -D "$branch" || return
-    done < <(git for-each-ref --format='%(refname:short)' refs/heads)
-}
-# CNCF
-alias awscheckloginstatus='aws sts get-caller-identity'
-alias ghcheckloginstatus='gh auth status'
-# Misc
-alias la='ls -lah'
-alias makelist="make -qp | awk -F':' '/^[a-zA-Z0-9][^#\/\t=]*:([^=]|\$)/ {split(\$1,A,/ /); for(i in A) print A[i]}' | sort -u"
-EOF
+if ! cmp -s -- "$loader_tmp" "$bashrcd_file"; then
+    if [[ -f "$bashrcd_file" && ! -e "$terminal_dir/previous-bashrcd-aliases" ]]; then
+        cp -p -- "$bashrcd_file" "$terminal_dir/previous-bashrcd-aliases"
+    fi
+    mv -T -- "$loader_tmp" "$bashrcd_file"
+fi
 
-mkdir -p "$bashrcd_dir"
-
-cat > "$bashrcd_file" <<EOF
-# Setup-Genie managed aliases
-$alias_content
-EOF
-
-chmod 644 "$bashrcd_file"
-
-log_success "Wrote Setup-Genie aliases to $bashrcd_file"
-log_success "Bash profile setup complete"
+log_success "Setup-Genie terminal setup complete."
+log_info "Exit this Bash shell, then open a new terminal and run terminalhelp."
