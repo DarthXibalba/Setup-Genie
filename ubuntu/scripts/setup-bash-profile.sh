@@ -81,5 +81,5 @@ else
     mv -T -- "$aliases_tmp" "$bash_aliases_file"
 fi
 
-log_success "Installed Setup-Genie Bash configuration"
-log_info "Open a new Bash terminal and run terminalhelp."
+log_success "Setup-Genie terminal setup complete."
+log_info "Exit this Bash shell, then open a new terminal and run terminalhelp."

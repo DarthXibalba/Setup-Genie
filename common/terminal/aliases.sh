@@ -28,8 +28,6 @@ alias ghcheckloginstatus='gh auth status'
 alias la='ls -lah'
 alias makelist="make -qp | awk -F':' '/^[a-zA-Z0-9][^#\/\t=]*:([^=]|\$)/ {split(\$1,A,/ /); for(i in A) print A[i]}' | sort -u"
 
-# Clear the old Setup-Genie alias when upgrading an already open shell.
-unalias gitdiff 2>/dev/null || :
 gitdiff() {
     if [[ $- == *i* && -t 1 && ${TERM:-dumb} != dumb ]] && type -aP delta >/dev/null; then
         # Git owns the pager and the exit status. Drain the input if the pager

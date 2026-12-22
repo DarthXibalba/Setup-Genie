@@ -1,7 +1,8 @@
 Setup-Genie terminal reference
 ==============================
 
-Run terminalhelp from any directory to print this reference.
+After terminal setup or an upgrade, exit your current Bash shell and open a
+new terminal. Run terminalhelp from any directory to print this reference.
 The first prompt line shows the working directory, Git branch when present,
 and user and host. The second line starts with a green prompt after success
 or a red prompt after a nonzero exit status.

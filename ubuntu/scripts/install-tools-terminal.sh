@@ -184,5 +184,5 @@ fi
 log_success "Ubuntu terminal utilities are available."
 log_info "Verify with bat --version, rg --version, delta --version, and tmux -V."
 
-## First run: Open a new Bash terminal after profile setup and run terminalhelp.
+## After profile setup, exit the current Bash shell and open a new terminal.
 ## A Delta fallback in /usr/local/bin is pinned to this installer release.

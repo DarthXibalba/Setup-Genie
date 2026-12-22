@@ -79,5 +79,5 @@ fi
 log_success "Fedora terminal utilities are available."
 log_info "Verify with bat --version, rg --version, delta --version, and tmux -V."
 
-## First run: Open a new Bash terminal after profile setup and run terminalhelp.
+## After profile setup, exit the current Bash shell and open a new terminal.
 ## Fedora manages updates to all of these utilities through DNF.

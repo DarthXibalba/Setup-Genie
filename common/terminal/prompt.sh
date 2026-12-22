@@ -50,6 +50,4 @@ __setup_genie_render_prompt() {
 # Bash 5.1+ supports a PROMPT_COMMAND array. Capture the status before the
 # existing hooks, then render after them so they can still do their work.
 shopt -s promptvars
-if [[ ${PROMPT_COMMAND[0]-} != __setup_genie_capture_status ]]; then
-    PROMPT_COMMAND=(__setup_genie_capture_status "${PROMPT_COMMAND[@]}" __setup_genie_render_prompt)
-fi
+PROMPT_COMMAND=(__setup_genie_capture_status "${PROMPT_COMMAND[@]}" __setup_genie_render_prompt)

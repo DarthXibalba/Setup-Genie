@@ -11,8 +11,9 @@ bash fedora/setup.sh terminal
 ```
 
 Choose the command for your distribution. The same setup runs automatically
-in `devtools`. Open a new Bash terminal after setup and run `terminalhelp`
-for the local command reference, also available in the repository.
+in `devtools`. After installing or upgrading, exit your current Bash shell
+and open a new terminal. Run `terminalhelp` for the local command reference,
+also available in the repository.
 [Terminal reference](docs/terminal-reference.md)
 
 Ubuntu uses the Universe repository for several tools. Setup uses a pinned,
