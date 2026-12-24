@@ -10,7 +10,9 @@
       "scripts/install-golangci-lint.sh",
       "scripts/install-gh.sh",
       "scripts/install-terraform.sh",
-      "scripts/install-postman.sh"
+      "scripts/install-postman.sh",
+      "scripts/install-google-chrome.sh",
+      "scripts/install-vs-code.sh"
     ]
   },
   "terminal": {

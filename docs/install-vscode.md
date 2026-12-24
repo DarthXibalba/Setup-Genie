@@ -4,7 +4,24 @@
 *   Install VS Code
 
 ## Linux
-1. [Download and install VS Code](https://code.visualstudio.com/docs/setup/linux#_debian-and-ubuntu-based-distributions)
+Run the appropriate Setup-Genie installer from the repository root:
+
+```bash
+# Ubuntu
+bash ubuntu/scripts/install-vscode.sh
+
+# Fedora (x86_64 or aarch64)
+bash fedora/scripts/install-vs-code.sh
+```
+
+Fedora also offers VS Code in `bash fedora/setup.sh devtools`. The Fedora
+installer uses Microsoft's stable RPM repository with package signature
+checking enabled. Reruns reuse an installed `code` RPM and check its executable
+and desktop launcher; updates are handled with `sudo dnf upgrade code` when
+the repository is enabled. A pre-existing, different `vscode.repo` is preserved
+and reported for review when installing a missing package.
+
+[Official Linux installation instructions](https://code.visualstudio.com/docs/setup/linux)
 
 
 # Extensions

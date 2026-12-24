@@ -49,6 +49,11 @@ Cloud and development
   principal used by the AWS CLI. It returns the account, ARN, and user ID.
 - ghcheckloginstatus shows the GitHub CLI authentication status.
 - makelist lists Make targets in the current project.
+- On Fedora, the optional VS Code installer provides `code .` to open the
+  current directory and `code --version` to check the installed version.
+- The optional Fedora Chrome installer provides `google-chrome-stable` to
+  launch the browser and `google-chrome-stable --version` to check its version.
+  Launch desktop apps as your normal user from a graphical session.
 - runremoteviewer opens the local SPICE viewer on Ubuntu when the optional
   KVM/QEMU installer has configured the alias.
 
