@@ -124,9 +124,25 @@ fi
 hash -r
 
 # Check the RPM and launcher files without starting Electron or a GUI.
-if ! rpm -q code &>/dev/null || [ ! -x /usr/bin/code ] || \
-    [ ! -x /usr/share/code/code ] || [ ! -f /usr/share/applications/code.desktop ]; then
-    log_error "Visual Studio Code's RPM, executable, or desktop launcher is missing. Repair the installation before retrying."
+if ! rpm -q code &>/dev/null; then
+    log_error "Visual Studio Code's code RPM is not installed."
+    exit 1
+fi
+
+for executable in /usr/bin/code /usr/share/code/code; do
+    if [ ! -x "$executable" ]; then
+        log_error "Visual Studio Code executable is missing or not executable: $executable"
+        exit 1
+    fi
+done
+
+# VS Code 1.139 renamed the stable desktop launcher. Accept the current name
+# and the legacy name so reruns also support installations predating the rename.
+# https://code.visualstudio.com/updates/v1_139#_linux-desktop-launcher-names
+if [ ! -f /usr/share/applications/com.microsoft.VSCode.desktop ] && \
+    [ ! -f /usr/share/applications/code.desktop ]; then
+    log_error "Visual Studio Code's desktop launcher is missing: expected com.microsoft.VSCode.desktop or code.desktop in /usr/share/applications."
+    log_info "Inspect the installed package's file list with: rpm -ql code"
     exit 1
 fi
 
